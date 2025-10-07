@@ -1,6 +1,5 @@
 import express from "express";
-import sqlite3 from "sqlite3";
-import { open } from "sqlite";
+import Database from "better-sqlite3";
 import cors from "cors";
 
 const app = express();
@@ -8,10 +7,8 @@ app.use(express.json());
 app.use(cors());
 
 // Koneksi ke database SQLite
-const db = await open({
-  filename: "./db.sqlite",
-  driver: sqlite3.Database,
-});
+const db = new Database("./db.sqlite");
+
 
 // Buat tabel awal kalau belum ada
 await db.exec(`
